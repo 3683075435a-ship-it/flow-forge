@@ -28,13 +28,18 @@ if [ -n "$TOKEN" ]; then
 fi
 
 if [ -z "$(git status --porcelain)" ]; then
-  echo "工作区干净，无需提交。"
-  echo "若需手动重跑 CI：https://github.com/$REPO/actions/workflows/ff-ci.yml"
-  exit 0
+  AHEAD="$(git rev-list --count "origin/$BRANCH..$BRANCH" 2>/dev/null || echo 0)"
+  if [ "$AHEAD" = "0" ]; then
+    echo "工作区干净，且无待推送提交。"
+    echo "若需手动重跑 CI：https://github.com/$REPO/actions/workflows/ff-ci.yml"
+    exit 0
+  fi
+  echo "工作区干净，但有 $AHEAD 个本地提交待推送，直接推送..."
+else
+  git add -A
+  git commit -m "$MSG"
 fi
 
-git add -A
-git commit -m "$MSG"
 git "${PUSH_ARGS[@]}"
 
 echo ""

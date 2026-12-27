@@ -1,0 +1,14 @@
+# demo_api_case.yaml
+name: 示例健康检查接口
+description: 验证服务是否正常连通
+request:
+  method: GET
+  url: https://httpbin.org/get
+  headers:
+    Content-Type: application/json
+  params:
+    test: flowforge
+assert:
+  - key: args.test
+    expect: flowforge
+    type: equal

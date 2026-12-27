@@ -1,0 +1,14 @@
+case_type: single
+test_id: TC_DEMO_HEALTH_GET
+relevance_id: api_httpbin_get
+tag: P0
+api_name: 示例健康检查接口（验证服务是否正常连通）
+app_name: demoApp
+method: GET
+url: /get?test=flowforge
+request_head:
+  Content-Type: application/json
+request_body: {}
+status_code: 200
+assert_rules:
+  - $.args.test == flowforge

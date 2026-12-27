@@ -1,0 +1,2 @@
+demoApp:
+  baseURL: https://httpbin.org

@@ -1,0 +1,7 @@
+scriptType: APITest
+envName: demo
+caseFilePath: ./dummy.xlsx
+maxThread: 1
+reportName: demo_httpbin_report
+apiMode: single
+lang: zh_CN

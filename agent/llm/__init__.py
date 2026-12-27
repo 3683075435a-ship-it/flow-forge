@@ -1,0 +1,1 @@
+# LLM module — 预留给 LangChain 集成 / Reserved for LangChain integration

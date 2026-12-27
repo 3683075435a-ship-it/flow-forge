@@ -1,0 +1,17 @@
+case_type: single
+test_id: TC_ITEM_CREATE_POS
+relevance_id: api_api_items_post
+tag: P0
+api_name: 创建条目成功并回读
+app_name: smokeApp
+method: POST
+url: /api/items
+request_head:
+  Content-Type: application/json
+request_body:
+  name: smoke-item
+status_code: 201
+assert_dict:
+  code: '100000'
+assert_rules:
+  - $.data.id is_not_null

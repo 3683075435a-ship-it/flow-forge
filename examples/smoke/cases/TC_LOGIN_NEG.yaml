@@ -1,0 +1,16 @@
+case_type: single
+test_id: TC_LOGIN_NEG
+relevance_id: api_api_auth_login_post
+tag: P1
+api_name: 密码错误返回 401
+app_name: smokeApp
+method: POST
+url: /api/auth/login
+request_head:
+  Content-Type: application/json
+request_body:
+  username: tester
+  password: wrong
+status_code: 401
+assert_dict:
+  code: '200001'

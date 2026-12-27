@@ -1,0 +1,7 @@
+scriptType: APITest
+envName: smoke
+caseFilePath: ./dummy.xlsx
+maxThread: 1
+reportName: flowforge_smoke_report
+apiMode: single
+lang: zh_CN
